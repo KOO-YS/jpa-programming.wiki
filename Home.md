@@ -6,6 +6,7 @@
 | **2주차 <br />(2021.04.04 ~ 2021.04.11)** | [3](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-3) | [4](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-4) |
 | **3주차 <br />(2021.04.12 ~ 2021.04.18)** | [5](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) | [5](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) |
 | **4주차 <br />(2021.04.19 ~ 2021.04.25)** | [6](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) | [6](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) |
+| **5주차 <br />(2021.04.26 ~ 2021.05.02)** | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) | [8](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) |
 
 <br><br>
 
@@ -25,4 +26,8 @@
 
 ### [05 연관관계 매핑 기초](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) 
 
-### [06 다양한 연관관계 매핑](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) <small>📌여기까지 진행</small>
+### [06 다양한 연관관계 매핑](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) 
+
+### [07 고급 매핑](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7)
+
+### [08 프록시와 연관관계 관리](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) <small>📌여기까지 진행</small>

@@ -31,4 +31,6 @@
 
 ### [07 고급 매핑](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7)
 
-### [08 프록시와 연관관계 관리](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) <small>📌여기까지 진행</small>
+### [08 프록시와 연관관계 관리](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) 
+
+### [09 값 타입](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) <small>📌여기까지 진행</small>

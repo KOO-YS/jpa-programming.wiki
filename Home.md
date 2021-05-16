@@ -7,7 +7,9 @@
 | **3주차 <br />(2021.04.12 ~ 2021.04.18)** | [5](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) | [5](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) |
 | **4주차 <br />(2021.04.19 ~ 2021.04.25)** | [6](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) | [6](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) |
 | **5주차 <br />(2021.04.26 ~ 2021.05.02)** | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) |
-| **6주차 <br />(2021.05.03 ~ 2021.05.09)** | [8](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) | [8](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) |
+| **6주차 <br />(2021.05.03 ~ 2021.05.09)** | [8](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) | [9](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) |
+| **7주차 <br />(2021.05.10 ~ 2021.05.16)** | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -ing |
+|                                           |                                                              |                                                              |
 
 <br><br>
 
@@ -33,4 +35,6 @@
 
 ### [08 프록시와 연관관계 관리](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) 
 
-### [09 값 타입](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) <small>📌여기까지 진행</small>
+### [09 값 타입](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) 
+
+### [10 객체지향 쿼리 언어](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) <small>📌여기까지 진행</small>

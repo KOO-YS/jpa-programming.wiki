@@ -9,7 +9,7 @@
 | **5주차 <br />(2021.04.26 ~ 2021.05.02)** | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) |
 | **6주차 <br />(2021.05.03 ~ 2021.05.09)** | [8](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) | [9](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) |
 | **7주차 <br />(2021.05.10 ~ 2021.05.16)** | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -ing |
-|                                           |                                                              |                                                              |
+| **8주차 <br />(2021.05.17 ~ 2021.05.23)** | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -end |
 
 <br><br>
 

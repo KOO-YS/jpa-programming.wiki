@@ -63,7 +63,7 @@ JPA는 복잡한 검색 조건을 사용해서 엔티티 객체를 조회할 수
 
 - **엔티티 객체를 조회하는 객체지향 쿼리**
 - 문법은 SQL과 비슷하고 ANSI 표준 SQL이 제공하는 기능을 유사하게 지원
-- SQL을 추상화했기 때문에 **특정 데이터베이스에 의존적이지 않다** -> *데이터베이스 방언만 변경*
+- SQL을 추상화했기 때문에 **특정 데이터베이스에 의존적이지 않다** -> *데이터베이스 방언 변경으로 간단 해결*
 - SQL보다 간결하다
 
 <br>
@@ -475,6 +475,171 @@ List resultList = query.getResultList();	// Object List
 - ###### 특징
 
   - **상태 필드 경로** : 경로 탐색의 끝. 더는 탐색할 수 없다
+
+    ```
+    select m.username, m.age from Member m
+    ```
+
   - **단일 값 연관 경로** : *묵시적으로 내부 조인 발생*. 계속 탐색할 수 있다
+
+    ```
+    // JPQL
+    select o.member from Order  -> inner join이 일어난다
+    
+    // Query
+    select m.*
+    from Orders o
+    	inner join Member m on o.member_id = m.id
+
   - **컬렉션 값 연관 경로** : *묵시적으로 내부 조인 발생*. 더는 탐색할 수 없다. 단 FROM 절에서 조인을 통해 별칭을 얻으면 별칭으로 탐색 가능
 
+    ```
+    select t.members from Team t			// 성공 -> 컬렉션까지는 경로탐색 가능
+    select t.members.username from Team t	// 실패 -> 컬렉션에서의 경로탐색은 불가
+    // 만약 컬렉션에서 경로탐색을 하고싶다면?
+    select m.username from Team t join t.members m	// 성공 -> m으로 컬렉션에 새로운 별칭이 등장하고 이 별칭으로부터 경로 탐색 가능
+    ```
+
+- ###### 경로 탐색을 사용한 묵시적 조인 시 주의사항
+
+  - **항상 내부 조인**
+  - 컬렉션은 경로 탐색의 끝. -> 컬렉션 내부 경로 탐색이 필요하다면 명시적으로 조인해서 **별칭**을 얻어야 한다
+  - 경로 탐색은 주로 SELECT, WHERE 절에서 사용하지만 묵시적 조인으로 인해 SQL의 FROM절에 영향을 준다
+  - 묵시적 조인은 한눈에 파악하기 힘드므로 **되도록 명시적 조인을 추천**
+
+  <br>
+
+- ###### 서브 쿼리 지원 
+
+  - 서브쿼리는 WHERE, HAVING 절에서만 사용가능. SELECT, FROM 절 불가능 -> (하이버네이트 HQL 제외)
+
+- ###### 조건식
+
+  - ###### 타입 표현
+
+    | 종류        | 설명                                                         | 예제                                                         |
+    | ----------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+    | 문자        | 작은 따옴표로 구분<br />작은 따옴표를 문자에 표현하고 싶으면 '' 연속 두개 사용 | 'hello',<br />'she''s'                                       |
+    | 숫자        | L(Long)<br />D(Double)<br />F(Float)                         | 10L<br />10D<br />10F                                        |
+    | 날짜        | DATE {d 'yyyy-mm-dd'}<br />TIME {t 'hh-mm-ss'}<br />DATETIME {ts 'yyyy-mm-dd hh:mm:ss.f'} | {d '2020-02-02'}<br />{t '10-11-11'}<br />{ts '2020-12-12 01-12-12.123'} |
+    | Boolean     | TRUE, FALSE                                                  |                                                              |
+    | Enum        | 패키지명을 포함한 전체 이름 사용                             | jpabook.MemberType.Admin                                     |
+    | 엔티티 타입 | 엔티티의 타입을 표현<br />주로 상속과 관련해 사용            | TYPE(m) = Member                                             |
+
+  - **경로팀색연산** 연산자의 **우선순위가 가장 높다**
+
+- ###### 컬렉션 식
+
+  - 컬렉션에만 사용하는 특별한 기능으로 컬랙션은 컬렉션 식 이외에 다른 식을 사용할 수 없다
+  - 빈 컬렉션 비교 식 : `{컬렉션 값 연관 경로} IS [NOT] EMPTY`
+  - 컬렉션의 멤버 식 : `{엔티티나 값} [NOT] MEMBER [OF] {컬렉션 값 연관 경로}`
+
+- ###### 스칼라 식
+
+  - 숫자, 문자, 날짜, case, 엔티티 타입 같은 가장 기본적인 타입들
+    - 수학 식, 문자 함수, 수학 함수, 날짜 함수
+
+<br>
+
+##### 다형성 쿼리
+
+- JPQL로 부모 엔티티를 조회하면 그 자식 엔티티도 함께 조회한다
+
+  ```java
+  @Entity
+  @Inheritance(stategy = InheritanceType.SINGLE_TABLE)	// 단일 테이블 전략
+  @DiscriminatorColumn(name = "DTYPE")
+  public abstract class Item { ... }
+  
+  @Entity
+  @DiscriminatorValue("B")
+  public class Book extends Item { 
+  	private String author;
+  }
+  ```
+
+- 다음과 같이 조회하면 Item의 자식도 함께 조회된다
+
+  ```java
+  List resultList = em.createQuery("select i from Item i").getResultList();
+  ```
+
+- TYPE : 엔티티의 상속 구조에서 조회 대상을 특정 자식 타입으로 한정할 때 주로 사용
+
+- TREAT : JPA 2.1에 추가. 자바의 타입 캐스팅처럼 상속 구조의 부모를 특정 자식 타입으로 다룰 때 사용
+
+  ```
+  // JPQL 
+  select i from Item i where treat(i as Book).author = 'kim'
+  
+  // SQL
+  select i.* from Item i
+  where 
+  	i.DTYPE = 'B'
+  	and i.author = 'kim'
+  ```
+
+<br>
+
+##### 사용자 정의 함수 호출
+
+- 문법 : `function_invocation::=FUNCTION(function_name {, function_arg}*)`
+
+- 하이버네이트 구현체를 사용하면, **방언 클래스를 상속해서 구현**하고 사용할 데이터베이스 함수를 미리 등록해야한다
+
+  ```java
+  public class MyH2Dialect extends H2Dialect /* 방언 클래스 상속*/{
+      public MyH2Dialect() {
+          // 데이터베이스 함수 미리 등록
+          registerFunction( "group_concat", new StandardSQLFunction
+                          ("group_concat", StandardBasicTypes.STRING));
+      }
+  }
+  ```
+
+- `hibernate.dialect` in persistence.xml 에 해당 방언을 등록해야한다.
+
+  ```xml
+  <property name="hibernate.dialect" value="hello.MyH2Dialect" />
+  ```
+
+- `select group_concat(i.name) from Item i` 과 같이 축약해서 사용 가능
+
+<br>
+
+##### 기타 주의사항
+
+- enum은 = 비교연산만 지원
+- 임베디드 타입은 비교를 지원하지 않는다
+- JPA 표준으로는 `''`를 길이가 0인 빈 문자열로 인정하지만, DB에 따라 NULL을 사용할 수도 있으니 주의
+- NULL 정의
+  - 조건을 만족하는 데이터가 하나도 없으면 NULL
+  - NULL은 알 수 없는 값 -> 모든 수학적 계산 결과는 NULL
+  - **NULL == NULL는 알 수 없다**
+  - **NULL is null은 사용 가능**
+
+<br>
+
+##### 엔티티 직접 사용
+
+##### 기본 키 값
+
+- **객체 인스턴스**는 **참조값**으로 식별 & **테이블 로우**는 **기본 키 값**으로 식별
+- JPQL에서 엔티티 객체를 직접 사용하면 **SQL로 변환**될 때 해당 엔티티의 **기본 키**를 사용한다
+  - JPQL의 m -> SQL의 m.id
+- 물론 JPQL에서 엔티티 대신 기본 키 값을 사용해도 같은 결과를 낼 수 있다
+
+##### Named 쿼리 : 정적쿼리
+
+###### JPQL 쿼리의 종류
+
+- 동적 쿼리
+  - `em.createQuery("select ..")`처럼 문자로 완성해서 직접 넘기는 것
+  - 런타임에 특정 조건에 따라 JPQL을 동적으로 구성 가능
+- 정적 쿼리
+  - Named 쿼리 : 미리 정의한 쿼리에 이름을 부여해서 필요할 때 사용할 수 있다
+    - Named 쿼리는 애플리케이션 로딩 시점에 JPQL 문법을 체크하고 미리 파싱해둔다
+      -  오류 빨리 확인 가능
+      - 사용하는 시점에 파싱된 결과를 재활용하므로 성능상 이점
+      - Named 쿼리는 변하지 않는 정적 SQL이 생기므로 데이터베이스 조회 성능 최적화 도움
+      - `@NamedQuery` 어노테이션을 사용해서 자바 코드 작성 or XML 문서에 작성 가능

@@ -526,7 +526,7 @@ List resultList = query.getResultList();	// Object List
     | Enum        | 패키지명을 포함한 전체 이름 사용                             | jpabook.MemberType.Admin                                     |
     | 엔티티 타입 | 엔티티의 타입을 표현<br />주로 상속과 관련해 사용            | TYPE(m) = Member                                             |
 
-  - **경로팀색연산** 연산자의 **우선순위가 가장 높다**
+  - **경로탐색연산** 연산자의 **우선순위가 가장 높다**
 
 - ###### 컬렉션 식
 
@@ -643,3 +643,312 @@ List resultList = query.getResultList();	// Object List
       - 사용하는 시점에 파싱된 결과를 재활용하므로 성능상 이점
       - Named 쿼리는 변하지 않는 정적 SQL이 생기므로 데이터베이스 조회 성능 최적화 도움
       - `@NamedQuery` 어노테이션을 사용해서 자바 코드 작성 or XML 문서에 작성 가능
+
+<br>
+
+### Criteria
+
+- JPQL을 자바 코드로 작성하도록 도와주는 빌더 클래스 API
+
+```java
+// JPQL : select m from Member m
+
+CriteriaBuilder cb = em.getCriteriaBuilder();	// Criteria 쿼리 빌더는 EntityManager나 EntityManagerFactory에서 얻을 수 있다
+
+// Criteria 생성, 반환 타입 지정 가능
+CriteriaQuery<Member> cq = cb.createQuery(Member.class);
+
+Root<Member> m =cq.from(Member.class);	// 조회의 시작점이란 의미로 쿼리 루트라고 한다
+cq.select(m);		// select 절 생성
+
+TypeQuery<Member> query = em.createQuery(cq);
+List<Member> members = query.getResultList();
+```
+
+- Tuple : Criteria에서 Map과 비슷한 튜플이라는 특별한 반환 객체를 제공한다
+  - 튜플을 사용하려면 `cb.createTupleQuery()` or `cb.createQuery(Tuple.class)`로 Criteria를 생성해야 한다
+  - 튜블은 튜플의 검색 키로 사용할 튜플 전용 별칭을 필수로 할당해야 한다 -> 선언해둔 튜플 별칭으로 데이터를 조회할 수 있다
+
+- ###### Criteria 메타 모델 API
+
+  - Criteria는 코드 기반이므로 컴파일 시점에 오류를 발견할 수 있고 `m.get("age")`같이 필드명 부분 등은 문자다. 그러므로 오타가 있더라도 컴파일 시점에 에러를 발견하지 못한다
+  - 이런 부분까지 코드로 작성하려면 메타 모델 API를 사용하면 된다
+  - 직접 작성하지 않고 코드 자동 생성기가 엔티티 클래스를 기반으로 메타 모델 클래스를 만들어 준다
+    - 하이버네이트 구현체를 사용하면 `org.hibernate.jpamodelgen.JPAMetaModelEntityProcessor`를 사용하면 된다
+    - 코드 생성기는 모든 엔티티 클래스를 찾아 **"엔티티명_(언더라인).java"** 모양의 메타 모델 클래스를 생성해준다
+
+<br>
+
+>### :heavy_exclamation_mark: 
+>
+>JPA Criteria는 너무 장황하고 복잡하다.
+>
+>반면에 비슷한 역할을 하는 QueryDSL은 코드기반이라는 장점을 가지고 있으면서 단순하다.
+>
+>또한, 결과 코드가 JPQL과 비슷해서 직관적으로 이해할 수 있다. 
+
+<br>
+
+### QueryDSL
+
+- JPA Criteria를 대체할 수 있는 오픈소스 프로젝트
+
+- 처음에는 HQL(하이버네이트 쿼리언어)을 코드로 작성할 수 있도록 해주는 프로젝트로 시작해서 지금은 JPA, JDO, JDBC, Lucene, Hibernate Search, 몽고DB, 자바 컬렉션등을 다양하게 지원 -> 특히 쿼리 데이터를 조회하는 기능에 특화
+
+  ---
+
+- ###### 기본 Q 생성
+
+  - 쿼리 타입은 사용하기 편리하게 기본 인스턴스를 보관하고 있다
+  - 만약 같은 엔티티 조인 or 서브쿼리에 사용하면 같은 별칭이 사용되므로 별칭을 직접 지정하도록 한다
+
+- ###### 검색 조건 쿼리
+
+  ```java
+  JPAQuery query = new JPAQuery(em);
+  QItem item = QItem.item;
+  List<Item> list = query.from(item)
+      .where(item.name.eq("좋은 상품")).and(item.price.gt(20000))
+      .list(item);	// 조회할 프로젝션 지정
+  ```
+
+- ###### 결과 조회
+
+  - 쿼리 작성이 끝나고 결과 조회 메소드를 호출하면 실제 데이터베이스를 조회한다
+  - 보통 uniqueResult() <small> (결과 한 개 or null) </small> or list() <small> (결과 하나 이상 or empty collection) </small> 를 사용
+  - 파라미터로 프로젝션 대상을 넘겨준다
+  - 결과 조회 API는 `com.mysema.query.Projectable`에 정의
+
+- ###### 프로젝션과 결과 반환
+
+  - **프로젝션** : select 절에 **조회 대상**을 지정하는 것
+    - 프로젝션 대상이 하나 : `query.from(item).list(item.name -> 하나)`
+    - 여러 컬럼 반환과 튜플 
+      - `com.mysema.query.Tuple` 내부 타입 사용
+      - `query.from(item).list(item.name, item.price)` or `query.from(item).list(new QTuple(item.name, item.price))`
+
+- ###### 빈 생성
+
+  - 쿼리 결과를 엔티티가 아닌 특정 객체로 받고 싶으면 빈 생성(Bean Polulation) 기능을 사용
+  - `com.mysema.query.types.Projections`를 사용해 다양하게 객체 생성 가능
+    - 프로퍼티 접근 : `Projections.bean()`
+    - 필드 직접 접근 : `Projections.fields()` 
+    - 생성자 사용 : `Projections.constructor()`
+
+- ###### 동적 쿼리
+
+  - `com.mysema.query.BooleanBuilder` : 특정 조건에 따른 동적 쿼리 생성 
+
+    ```java
+    SearchParam param = new SearchParam();
+    param.setName("이름");
+    param.setPrice(10000);
+    
+    QItem item = QItem.item;
+    
+    BooleanBuilder builder = new BooleanBuilder();		// 조건 생성
+    if(StringUtils.hasText(param.getName())) {
+        builder.and(item.name.contains(param.getName()));
+    }
+    if(param.getPrice() != null) {
+        builder.and(item.price.gt(param.getPrice()));
+    }
+    List<Item> result = query.from(item)
+        .where(builder)		// 조건 적용
+        .list(item);
+    ```
+
+- ###### 메소드 위임 (Delegate methods)
+
+  - 쿼리 타입에 검색 조건을 직접 정의
+    1. 정적 메소드 만들고 `@com.mysema.query.annotations.QueryDelegate` 어노테이션 속성으로 기능 적용 엔티티 지정
+    2. 정적 메소드 1번째 파라미터 -> 대상 엔티티의 쿼리 타입, 나머지 -> 필요한 파라미터
+    3. 쿼리타입의 메소드로써 사용
+
+<br>
+
+### 네이티브 SQL
+
+- JPA는 특정 데이터베이스에 종속적인 기능은 지원하지 않기에 다양한 방법을 지원
+
+  - ###### 특정 데이터베이스만 사용하는 함수
+
+    - JPQL에서 네이티브 SQL 함수 호출
+    - 하이버네이트의 경우, 데이터베이스 방언에 각 데이터베이스에 종속적인 함수들 정의 or 직접 함수 정의 가능
+
+  - ###### 특정 데이터베이스만 지원하는 SQL 쿼리 힌트
+
+    - 하이버네이트 포함 몇몇 JPA 구현체들이 지원
+
+  - ###### 인라인 뷰<small>(From절에서 사용하는 서브쿼리)</small>, UNION, INTERSECT
+
+    - 하이버네이트 지원 X, 일부 JPA 구현체 지원
+
+  - ###### 스토어 프로시저
+
+    - JPQL에서 스토어드 프로시저 호출 가능
+
+  - ###### 특정 데이터베이스만 지원하는 방법
+
+    - 특정 데이터베이스에 너무 종속적인 방법은 지원하지 않는다 -> 네이티브 SQL 사용
+
+
+
+> :label: 다양한 이유로 JPQL을 사용할 수 없을 때 JPA는 SQL을 직접 사용할 수 있는 네이티브 SQL을 제공
+>
+> <br>
+>
+> ##### 네이티브 SQL vs JDBC API
+>
+> - 네이티브 SQL을 사용하면 엔티티를 조회할 수 있고 JPA가 지원하는 영속성 컨텍스트의 기능을 그대로 사용 가능
+> - 반면에 JDBC API를 직접 사용하면 단순히 데이터의 나열을 조회할 뿐
+
+<br>
+
+##### 네이티브 SQL 사용
+
+```java
+// 결과 타입 정의 
+public Query createNativeQuery(String sqlString, Class resultClass);
+
+// 결과 타입을 정의할 수 없을 때 & 여러 값을 조회할 때
+public Query createNativeQuery(String sqlString);
+
+public Query createNativeQuery(String sqlString,
+                              String resultSetMapping);		// 결과 매핑 사용
+```
+
+- `createNativeQuery(sql, resultClass)` : SQL 문자열만 직접 사용할 뿐이지 JPQL을 사용할 때와 같다
+
+- 조회한 엔티티도 영속성 컨텍스트에서 관리
+
+- **스칼라 값을 조회**했을 때는 영속성 컨텍스트가 관리하지 않는다
+
+- `@SqlResultSetMapping` : 엔티티와 스칼라 값을 함께 조회하는 것처럼 **매핑이 복잡해질 떄 결과 매핑을 사용** 
+
+  ```java
+  /**
+  	결과 매핑 사용
+  */
+  // 두 번째 파라미터로 결과 매핑 정보의 이름 사용	
+  Query nativeQuery = createNativeQuery(sql, "memberWithOrderCount");	
+  
+  /* --------------------------------------------------- */
+  
+  /**
+  	결과 매핑 정의
+  */
+  @Entity
+  @SqlResultMapping(name = "memberWithOrderCount",
+                   entities = {@EntityResult(entityClass = Member.class)},
+                   columns = {@ColumnResult(name = "ORDER_COUNT")}
+  )
+  public class Member { ... }
+  ```
+
+- ##### 결과 매핑 어노테이션 
+
+  - `@SqlResultSetMapping`
+
+    | 속성     | 기능                                          |
+    | -------- | --------------------------------------------- |
+    | name     | 결과 매핑 이름                                |
+    | entities | @EntityResult를 사용해서 엔티티를 결과로 매핑 |
+    | columns  | @ColumnResult를 사용해서 컬럼을 결과로 매핑   |
+
+  - `@EntityResult`
+
+    | 속성                | 기능                                                  |
+    | ------------------- | ----------------------------------------------------- |
+    | entityClass         | 결과로 사용할 엔티티 클래스를 지정                    |
+    | fields              | @FieldResult를 사용해서 결과 컬럼을 필드와 매핑       |
+    | discriminatorColumn | 엔티티와 인스턴스 타입을 구분하는 필드(상속에서 사용) |
+
+  - `@FieldResult`
+
+    | 속성   | 기능               |
+    | ------ | ------------------ |
+    | name   | 결과를 받을 필드명 |
+    | column | 결과 컬럼명        |
+
+  - `@ColumnResult`
+
+    | 속성 | 기능        |
+    | ---- | ----------- |
+    | name | 결과 컬럼명 |
+
+<br>
+
+#### Named 네이티브 SQL
+
+- JPQL처럼 네이티브 SQL도 Named 네이티브 SQL을 사용해서 정적 SQL을 작성할 수 있다
+
+- ###### 속성
+
+  | 속성 (* == 필수) | 기능                                                         |
+  | ---------------- | ------------------------------------------------------------ |
+  | name *****       | 네임드 쿼리 이름                                             |
+  | query *****      | SQL 쿼리                                                     |
+  | hints            | 벤더 종속적인 힌트 <small>(SQL 힌트가 아닌 JPA 구현체의 힌트)</small> |
+  | resultClass      | 결과 클래스                                                  |
+  | resultSetMapping | 결과 매핑 사용                                               |
+
+- 네이티브 SQL은 보통 JPQL로 작성하기 어려운 복잡한 SQL 쿼리를 작성하거나 SQL을 최적화해서 데이터베이스 성능을 향상할 때 사용
+- 네이티브 SQL도 JPQL을 사용할 때와 마찬가지로 Query, TypeQuery(Named 네이티브 쿼리 한정)를 반환한다
+
+#### <br> 스토어드 프로시저
+
+- DB 내부에 저장된 일련의 SQL 명령문들을 **하나의 함수**처럼 실행하기 위한 쿼리의 집합
+
+```sql
+-- 구분 문자 -> SQL문에서 시작과 끝을 정의하기 위해 사용한다
+DELIMITER	//
+
+CREATE PROCEDURE proc_multiply (INOUT inParam INT, INOUT, outParam INT)
+BEGIN
+	SET outParam = inParam * 2;
+END //
+```
+
+```java
+// 스토어드 프로시저를 사용 
+StoredProcedureQuery spq = em.createStoredProcedureQuery("proc_multiply");
+
+// 프로시저에서 사용할 파라미터를 순서, 타입, 파라미터 모드 순으로 정의
+spq.registerStoredProcedureParamter(1, Integer.class,
+                                   ParameterMode.IN);
+spq.registerStoredProcedureParamter(2, Integer.class,
+                                   ParameterMode.OUT);
+
+spq.setParameter(1, 100);
+spq.execute();
+
+Integer out = (Integer)spq.getOutputParameterValue(2);
+
+```
+
+- `@NamedStoredProcedureQuery` : 이름을 부여해서 사용하는 네임드 스토어드 프로시저
+
+<br>
+
+#### 객체지향 쿼리 심화
+
+##### 벌크 연산
+
+- `executeUpdate()` : 여러 데이터를 한 번에 수정하거나 삭제하는 연산 -> 벌크 연산으로 영향받은 엔티티 건수를 반환한다
+- 단, 영속성 컨텍스트를 무시하고 데이터베이스에 직접 쿼리하는 점 주의
+  - 벌크 연산 직후 엔티티를 사용한다면, `em.refresh()`를 사용해 데이터베이스에서 엔티티를 다시 조회한다
+- 가장 실용적인 해결책은 **벌크 연산을 가장 먼저 실행하는 것**
+- **벌크 연산 수행 후 영속성 컨텍스트 초기화**
+  - 이후 엔티티를 조회할 때 벌크 연산이 적용된 데이터베이스에서 엔티티 조회
+
+##### 영속성 컨텍스트와 JPQL
+
+- JPQL로 조회한 엔티티와 영속성 컨텍스트
+
+  - JPQL로 조회한 엔티티가 영속성 컨텍스트에 이미 있으면 JPQL로 데이터베이스에서 **조회한 결과를 버리고 대신에 영속성 컨텍스트에 있는 엔티티를 반환한다**
+
+    ###### :question: 왜 새로 조회한 엔티티 대신 기존에 사용하던 영속성 컨텍스트의 엔티티를 사용할까?
+
+    	-  영속성 컨텍스트에 수정 중인 데이터가 사라질 수 있으므로 위험하다 ( **영속 상태인 엔티티의 동일성 보장** )
+

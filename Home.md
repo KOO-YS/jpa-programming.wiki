@@ -10,6 +10,7 @@
 | **6주차 <br />(2021.05.03 ~ 2021.05.09)** | [8](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) | [9](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) |
 | **7주차 <br />(2021.05.10 ~ 2021.05.16)** | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -ing |
 | **8주차 <br />(2021.05.17 ~ 2021.05.23)** | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -end |
+| **8주차 <br />(2021.05.31 ~ 2021.06.06)** | [11](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) | [11](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) |
 
 <br><br>
 
@@ -37,4 +38,6 @@
 
 ### [09 값 타입](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) 
 
-### [10 객체지향 쿼리 언어](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) <small>📌여기까지 진행</small>
+### [10 객체지향 쿼리 언어](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) 
+
+### [11 웹 애플리케이션 제작](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) <small>📌여기까지 진행</small>

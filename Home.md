@@ -1,16 +1,18 @@
 # [Book Review 🎨] JPA Programming
 
-|                                           | start                                                        | end                                                          |
-| ----------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| **1주차 <br />(2021.03.29 ~ 2021.04.03)** | [1](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-1) | [2](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-2) |
-| **2주차 <br />(2021.04.04 ~ 2021.04.11)** | [3](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-3) | [4](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-4) |
-| **3주차 <br />(2021.04.12 ~ 2021.04.18)** | [5](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) | [5](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) |
-| **4주차 <br />(2021.04.19 ~ 2021.04.25)** | [6](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) | [6](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) |
-| **5주차 <br />(2021.04.26 ~ 2021.05.02)** | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) |
-| **6주차 <br />(2021.05.03 ~ 2021.05.09)** | [8](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) | [9](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) |
-| **7주차 <br />(2021.05.10 ~ 2021.05.16)** | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -ing |
-| **8주차 <br />(2021.05.17 ~ 2021.05.23)** | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -end |
-| **8주차 <br />(2021.05.31 ~ 2021.06.06)** | [11](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) | [11](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) |
+|                                            | start                                                        | end                                                          |
+| ------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| **1주차 <br />(2021.03.29 ~ 2021.04.03)**  | [1](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-1) | [2](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-2) |
+| **2주차 <br />(2021.04.04 ~ 2021.04.11)**  | [3](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-3) | [4](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-4) |
+| **3주차 <br />(2021.04.12 ~ 2021.04.18)**  | [5](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) | [5](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-5) |
+| **4주차 <br />(2021.04.19 ~ 2021.04.25)**  | [6](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) | [6](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-6) |
+| **5주차 <br />(2021.04.26 ~ 2021.05.02)**  | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) | [7](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-7) |
+| **6주차 <br />(2021.05.03 ~ 2021.05.09)**  | [8](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-8) | [9](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-9) |
+| **7주차 <br />(2021.05.10 ~ 2021.05.16)**  | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -ing |
+| **8주차 <br />(2021.05.17 ~ 2021.05.23)**  | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -end |
+| **9주차 <br />(2021.05.31 ~ 2021.06.06)**  | [11](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) | [11](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) |
+| **10주차 <br />(2021.06.07 ~ 2021.06.13)** | [12](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) | [12](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) |
+|                                            |                                                              |                                                              |
 
 <br><br>
 
@@ -40,4 +42,6 @@
 
 ### [10 객체지향 쿼리 언어](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) 
 
-### [11 웹 애플리케이션 제작](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) <small>📌여기까지 진행</small>
+### [11 웹 애플리케이션 제작](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) 
+
+### [12 스프링 데이터 JPA](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) <small>📌여기까지 진행</small>

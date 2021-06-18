@@ -12,6 +12,7 @@
 | **8주차 <br />(2021.05.17 ~ 2021.05.23)**  | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) | [10](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-10) -end |
 | **9주차 <br />(2021.05.31 ~ 2021.06.06)**  | [11](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) | [11](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) |
 | **10주차 <br />(2021.06.07 ~ 2021.06.13)** | [12](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) | [12](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) |
+| **11주차 <br />(2021.06.14 ~ 2021.06.20)** | [13](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-13) | [14](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-14) |
 |                                            |                                                              |                                                              |
 
 <br><br>
@@ -44,4 +45,8 @@
 
 ### [11 웹 애플리케이션 제작](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-11) 
 
-### [12 스프링 데이터 JPA](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) <small>📌여기까지 진행</small>
+### [12 스프링 데이터 JPA](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) 
+
+### [13 웹 애플리케이션과 영속성 관리](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-13) 
+
+### [14 컬렉션과 부가기능](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-14) <small>📌여기까지 진행</small>

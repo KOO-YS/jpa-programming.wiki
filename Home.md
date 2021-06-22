@@ -49,4 +49,7 @@
 
 ### [13 웹 애플리케이션과 영속성 관리](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-13) 
 
-### [14 컬렉션과 부가기능](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-14) <small>📌여기까지 진행</small>
+### [14 컬렉션과 부가기능](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-14) 
+
+### [15 고급 주제와 성능 최적화](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-15) <small>📌여기까지 진행</small>
+

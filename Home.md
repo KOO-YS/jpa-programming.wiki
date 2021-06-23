@@ -14,7 +14,7 @@
 | **10주차 <br />(2021.06.07 ~ 2021.06.13)** | [12](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) | [12](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-12) |
 | **11주차 <br />(2021.06.14 ~ 2021.06.20)** | [13](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-13) | [14](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-14) |
 | **12주차 <br />(2021.06.21 ~ 2021.06.27)** | [15](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-15) | [15](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-15) |
-|                                            |                                                              |                                                              |
+| **13주차 <br />(2021.06.21 ~ 2021.06.27)** | [16](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-16) | [16](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-16) |
 
 <br><br>
 
@@ -52,5 +52,7 @@
 
 ### [14 컬렉션과 부가기능](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-14) 
 
-### [15 고급 주제와 성능 최적화](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-15) <small>📌여기까지 진행</small>
+### [15 고급 주제와 성능 최적화](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-15)
+
+### [16 트랜잭션과 락, 2차 캐시](https://github.com/KOO-YS/jpa-programming/wiki/Chapter-16) <small>📌여기까지 진행</small>
 
